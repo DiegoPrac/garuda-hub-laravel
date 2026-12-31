@@ -8,6 +8,9 @@
         <script src="{{ asset('js/confirm-actions.js') }}" defer></script>
     </head>
     <body>
+        @if(config('portfolio.enabled'))
+            <div style="padding:10px;background:#132b43;color:white;text-align:center;font:15px/1.5 sans-serif">Demo publik bersama · Gunakan data fiktif saja. Semua perubahan dapat dilihat dan diubah pengunjung lain. Tanpa unggahan, email atau pembayaran.</div>
+        @endif
         <a class="skip-link" href="#main">Lewati navigasi</a>
         <header class="site-header">
             <a class="brand" href="{{ route('home') }}">
@@ -22,7 +25,7 @@
                     @endif
                 @else
                     <a href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>Login</a>
-                    <a href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>Daftar Sekarang</a>
+                    <a href="{{ route('register') }}" @if(request()->routeIs('register')) aria-current="page" @endif>{{ config('portfolio.enabled') ? 'Coba Demo' : 'Daftar Sekarang' }}</a>
                 @endauth
             </nav>
             @auth

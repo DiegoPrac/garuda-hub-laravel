@@ -59,8 +59,8 @@ class BidController extends Controller
 
             // Validasi data penawaran
             $data = $request->validate([
-                'harga' => 'required|integer|min:1',
-                'durasi' => 'required|integer|min:1|max:4294967295',
+                'harga' => 'required|integer|min:1|max:9223372036854775807',
+                'durasi' => 'required|integer|min:1|max:'.(config('database.default') === 'pgsql' ? 2147483647 : 4294967295).'',
                 'proposal' => 'required|string|min:10|max:3000',
             ]);
 

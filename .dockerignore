@@ -22,3 +22,11 @@ storage/framework/cache/data/*
 
 # Asset frontend akan dibangun ulang
 public/build
+
+storage/app/*
+bootstrap/cache/*.php
+storage/framework/sessions/*
+storage/framework/views/*
+*.log
+*.zip
+.env*

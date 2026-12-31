@@ -11,7 +11,9 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Halaman untuk pengguna yang belum login
+if (config('portfolio.enabled')) {
+    require __DIR__.'/demo.php';
+} else {
 Route::middleware('guest')->group(function () {
 
     // Registrasi
@@ -30,26 +32,28 @@ Route::middleware('guest')->group(function () {
         ->name('login.attempt');
 });
 
+}
+
 // Logout untuk pengguna yang sudah login
 Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
+    ->middleware(config('portfolio.enabled') ? ['auth','throttle:30,1'] : ['auth'])
     ->name('logout');
 
 // CRUD proyek GarudaHub
 Route::resource('projects', ProjectController::class)
-    ->middleware('auth');
+    ->middleware(config('portfolio.enabled') ? ['auth','throttle:60,1'] : ['auth']);
 
 // Developer mengirim penawaran
 Route::post('/projects/{project}/bids', [BidController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(config('portfolio.enabled') ? ['auth','throttle:30,1'] : ['auth'])
     ->name('bids.store');
 
 // Klien memilih pemenang lelang
 Route::post('/projects/{project}/bids/{bid}/winner', [BidController::class, 'selectWinner'])
-    ->middleware('auth')
+    ->middleware(config('portfolio.enabled') ? ['auth','throttle:30,1'] : ['auth'])
     ->name('bids.winner');
 
 // Klien memberikan rating kepada developer pemenang
 Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(config('portfolio.enabled') ? ['auth','throttle:30,1'] : ['auth'])
     ->name('ratings.store');

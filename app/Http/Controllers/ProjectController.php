@@ -103,10 +103,10 @@ class ProjectController extends Controller
     {
         return $request->validate([
             'judul' => 'required|string|max:200',
-            'deskripsi' => 'required|string',
+            'deskripsi' => 'required|string|max:10000',
             'kategori' => 'required|string|max:50',
-            'budget_min' => 'required|integer|min:0',
-            'budget_max' => 'required|integer|gte:budget_min',
+            'budget_min' => 'required|integer|min:0|max:9223372036854775807',
+            'budget_max' => 'required|integer|gte:budget_min|max:9223372036854775807',
             'batas_lelang' => 'required|date|after_or_equal:today',
         ]);
     }
